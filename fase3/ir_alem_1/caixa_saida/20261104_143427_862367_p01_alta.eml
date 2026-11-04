@@ -1,0 +1,20 @@
+From: cardioia-monitor@exemplo.com
+To: plantao-cardiologia@exemplo.com
+Subject: [CardioIA] Alerta ALTA - paciente p01
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Alerta autom=C3=A1tico do CardioIA
+
+Paciente: p01
+Hor=C3=A1rio da leitura: 2026-11-04T14:35:41
+Sinais: 151 bpm | 36.9 =C2=B0C | movimento 0.97 g
+
+Riscos detectados:
+  - taquicardia (alta): Frequ=C3=AAncia card=C3=ADaca de 151 bpm (sustentada)
+
+A=C3=A7=C3=A3o sugerida: entrar em contato com o paciente e avaliar a necessi=
+dade de atendimento.
+Mensagem gerada automaticamente; n=C3=A3o substitui avalia=C3=A7=C3=A3o m=C3=
+=A9dica.

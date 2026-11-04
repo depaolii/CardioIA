@@ -1,0 +1,54 @@
+API no ar: {'hora': '2026-11-04T14:34:26', 'status': 'ok'}
+
+[repouso    ] 14:34:31   75 bpm  36.9 °C  mov 0.44  ->  normal
+[repouso    ] 14:34:36   67 bpm  36.8 °C  mov 0.26  ->  normal
+[repouso    ] 14:34:41   81 bpm  36.4 °C  mov 0.25  ->  normal
+[repouso    ] 14:34:46   67 bpm  36.4 °C  mov 0.53  ->  normal
+[repouso    ] 14:34:51   83 bpm  36.3 °C  mov 0.33  ->  normal
+[repouso    ] 14:34:56   83 bpm  36.6 °C  mov 0.23  ->  normal
+[repouso    ] 14:35:01   66 bpm  36.6 °C  mov 0.28  ->  normal
+[repouso    ] 14:35:06   69 bpm  36.6 °C  mov 0.54  ->  normal
+[repouso    ] 14:35:11   68 bpm  36.6 °C  mov 0.58  ->  normal
+[repouso    ] 14:35:16   68 bpm  36.6 °C  mov 0.24  ->  normal
+[repouso    ] 14:35:21   84 bpm  36.3 °C  mov 0.61  ->  normal
+[repouso    ] 14:35:26   75 bpm  36.5 °C  mov 0.75  ->  normal
+[taquicardia] 14:35:31  137 bpm  36.7 °C  mov 0.71  ->  taquicardia(media)
+    >>> ALERTA MEDIA: e-mail simulado salvo em caixa_saida/20261104_143427_612012_p01_media.eml
+[taquicardia] 14:35:36  130 bpm  36.9 °C  mov 0.92  ->  taquicardia(media)
+[taquicardia] 14:35:41  151 bpm  36.9 °C  mov 0.97  ->  taquicardia(alta)
+    >>> ALERTA ALTA: e-mail simulado salvo em caixa_saida/20261104_143427_862367_p01_alta.eml
+[taquicardia] 14:35:46  131 bpm  36.9 °C  mov 0.70  ->  taquicardia(alta)
+[taquicardia] 14:35:51  132 bpm  37.2 °C  mov 0.85  ->  taquicardia(alta)
+[taquicardia] 14:35:56  152 bpm  36.9 °C  mov 1.07  ->  taquicardia(alta)
+[recuperação] 14:36:01   90 bpm  37.2 °C  mov 0.44  ->  normal
+[recuperação] 14:36:06   82 bpm  37.3 °C  mov 0.58  ->  normal
+[recuperação] 14:36:11   82 bpm  36.8 °C  mov 0.48  ->  normal
+[recuperação] 14:36:16   89 bpm  37.2 °C  mov 0.55  ->  normal
+[recuperação] 14:36:21   80 bpm  37.4 °C  mov 0.34  ->  normal
+[recuperação] 14:36:26   95 bpm  36.8 °C  mov 0.51  ->  normal
+[febre      ] 14:36:31   97 bpm  38.6 °C  mov 0.38  ->  febre(media)
+    >>> ALERTA MEDIA: e-mail simulado salvo em caixa_saida/20261104_143428_863253_p01_media.eml
+[febre      ] 14:36:36   92 bpm  38.4 °C  mov 0.22  ->  febre(media)
+[febre      ] 14:36:41   94 bpm  39.1 °C  mov 0.36  ->  febre(alta)
+    >>> ALERTA ALTA: e-mail simulado salvo em caixa_saida/20261104_143429_153429_p01_alta.eml
+[febre      ] 14:36:46  103 bpm  39.3 °C  mov 0.30  ->  febre(alta)
+[febre      ] 14:36:51   97 bpm  38.4 °C  mov 0.15  ->  febre(media)
+[febre      ] 14:36:56   97 bpm  38.2 °C  mov 0.35  ->  febre(media)
+[desmaio    ] 14:37:01   42 bpm  36.1 °C  mov 0.00  ->  bradicardia(media)
+    >>> ALERTA MEDIA: e-mail simulado salvo em caixa_saida/20261104_143429_605027_p01_media.eml
+[desmaio    ] 14:37:06   44 bpm  36.3 °C  mov 0.00  ->  bradicardia(media)
+[desmaio    ] 14:37:11   40 bpm  36.3 °C  mov 0.00  ->  bradicardia(media)
+[desmaio    ] 14:37:16   45 bpm  36.4 °C  mov 0.00  ->  bradicardia(media)
+[desmaio    ] 14:37:21   44 bpm  36.2 °C  mov 0.00  ->  bradicardia(media)
+[desmaio    ] 14:37:26   45 bpm  36.3 °C  mov 0.00  ->  bradicardia(media), sem_movimento(alta)
+    >>> ALERTA ALTA: e-mail simulado salvo em caixa_saida/20261104_143430_166411_p01_alta.eml
+[desmaio    ] 14:37:31   41 bpm  36.0 °C  mov 0.00  ->  bradicardia(media), sem_movimento(alta)
+[desmaio    ] 14:37:36   45 bpm  36.1 °C  mov 0.00  ->  bradicardia(media), sem_movimento(alta)
+
+Alertas registrados na API: 6
+  #1 2026-11-04T14:35:31 [media] Frequência cardíaca de 137 bpm
+  #2 2026-11-04T14:35:41 [alta] Frequência cardíaca de 151 bpm (sustentada)
+  #3 2026-11-04T14:36:31 [media] Temperatura de 38.6 °C
+  #4 2026-11-04T14:36:41 [alta] Temperatura de 39.1 °C
+  #5 2026-11-04T14:37:01 [media] Frequência cardíaca baixa: 42 bpm
+  #6 2026-11-04T14:37:26 [alta] Frequência cardíaca baixa: 45 bpm; Sem movimento há 6 leituras com frequência cardíaca alterada (possível desmaio)

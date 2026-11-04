@@ -1,0 +1,20 @@
+From: cardioia-monitor@exemplo.com
+To: plantao-cardiologia@exemplo.com
+Subject: [CardioIA] Alerta ALTA - paciente p01
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Alerta autom=C3=A1tico do CardioIA
+
+Paciente: p01
+Hor=C3=A1rio da leitura: 2026-11-04T14:36:41
+Sinais: 94 bpm | 39.1 =C2=B0C | movimento 0.36 g
+
+Riscos detectados:
+  - febre (alta): Temperatura de 39.1 =C2=B0C
+
+A=C3=A7=C3=A3o sugerida: entrar em contato com o paciente e avaliar a necessi=
+dade de atendimento.
+Mensagem gerada automaticamente; n=C3=A3o substitui avalia=C3=A7=C3=A3o m=C3=
+=A9dica.

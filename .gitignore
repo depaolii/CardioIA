@@ -11,3 +11,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Fase 3 - arquivos gerados ao rodar
+fase3/ir_alem_1/cardioia.db
