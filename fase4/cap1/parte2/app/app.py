@@ -9,10 +9,11 @@ se eles concordam e o mapa de calor de onde a ResNet18 olhou.
 """
 import base64
 import io
+import os
 from pathlib import Path
 
 import numpy as np
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, jsonify, render_template, request, url_for
 from matplotlib import colormaps
 from PIL import Image, UnidentifiedImageError
 
@@ -77,6 +78,25 @@ def montar_resultado(img128, nome):
     }
 
 
+def ler_imagem(exemplos):
+    """Lê a radiografia do pedido: o arquivo enviado ou um exemplo da lista (campo `exemplo`)."""
+    nome = request.values.get('exemplo', '')
+    if request.method == 'POST' and not nome:
+        arquivo = request.files.get('imagem')
+        if not arquivo or not arquivo.filename:
+            raise ValueError('Escolha uma imagem antes de clicar em Analisar.')
+        if Path(arquivo.filename).suffix.lower() not in EXTENSOES:
+            raise ValueError('Envie uma imagem PNG ou JPG.')
+        return Image.open(arquivo.stream), arquivo.filename
+    if nome not in exemplos:                  # só aceita nomes da lista (nada de caminho digitado)
+        abort(404)
+    return Image.open(PASTA_EXEMPLOS / nome), nome
+
+
+def mensagem_de_erro(erro):
+    return str(erro) if isinstance(erro, ValueError) else 'Não consegui abrir esse arquivo como imagem.'
+
+
 @app.route('/')
 def inicio():
     return render_template('index.html', exemplos=listar_exemplos(), resultado=None, erro=None)
@@ -86,24 +106,50 @@ def inicio():
 def analisar():
     exemplos = listar_exemplos()
     try:
-        if request.method == 'POST':
-            arquivo = request.files.get('imagem')
-            if not arquivo or not arquivo.filename:
-                raise ValueError('Escolha uma imagem antes de clicar em Analisar.')
-            if Path(arquivo.filename).suffix.lower() not in EXTENSOES:
-                raise ValueError('Envie uma imagem PNG ou JPG.')
-            foto, nome = Image.open(arquivo.stream), arquivo.filename
-        else:
-            nome = request.args.get('exemplo', '')
-            if nome not in exemplos:          # só aceita nomes da lista (nada de caminho digitado)
-                abort(404)
-            foto = Image.open(PASTA_EXEMPLOS / nome)
+        foto, nome = ler_imagem(exemplos)
         resultado = montar_resultado(assistente.preparar_imagem(foto), nome)
         return render_template('index.html', exemplos=exemplos, resultado=resultado, erro=None)
     except (ValueError, UnidentifiedImageError) as erro:
-        mensagem = str(erro) if isinstance(erro, ValueError) else 'Não consegui abrir esse arquivo como imagem.'
-        return render_template('index.html', exemplos=exemplos, resultado=None, erro=mensagem), 400
+        return render_template('index.html', exemplos=exemplos, resultado=None, erro=mensagem_de_erro(erro)), 400
+
+
+# ---------- API JSON (usada pelo app mobile do Ir Além 2) ----------
+
+@app.route('/api/exemplos')
+def api_exemplos():
+    return jsonify([{'nome': nome, 'url': url_for('static', filename=f'exemplos/{nome}', _external=True)}
+                    for nome in listar_exemplos()])
+
+
+@app.route('/api/analisar', methods=['POST'])
+def api_analisar():
+    try:
+        foto, nome = ler_imagem(listar_exemplos())
+        resultado = montar_resultado(assistente.preparar_imagem(foto), nome)
+    except (ValueError, UnidentifiedImageError) as erro:
+        return jsonify(erro=mensagem_de_erro(erro)), 400
+    tipo, titulo, texto = resultado['conclusao']
+    resultado['conclusao'] = {'tipo': tipo, 'titulo': titulo, 'texto': texto}
+    return jsonify(resultado)
+
+
+@app.errorhandler(404)
+@app.errorhandler(413)
+def erro_http(erro):
+    if request.path.startswith('/api/'):
+        texto = 'Imagem acima de 5 MB.' if erro.code == 413 else 'Exemplo não encontrado.'
+        return jsonify(erro=texto), erro.code
+    return erro
+
+
+@app.after_request
+def liberar_app_mobile(resposta):
+    """O app mobile roda em outra origem (Expo); a API não usa cookie nem login, então pode liberar."""
+    if request.path.startswith('/api/'):
+        resposta.headers['Access-Control-Allow-Origin'] = '*'
+    return resposta
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5000, debug=False)
+    # Para o celular acessar pela rede Wi-Fi: CARDIOIA_HOST=0.0.0.0 python app.py
+    app.run(host=os.environ.get('CARDIOIA_HOST', '127.0.0.1'), port=5000, debug=False)

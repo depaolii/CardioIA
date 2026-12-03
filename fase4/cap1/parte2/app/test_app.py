@@ -76,3 +76,51 @@ def test_analise_devolve_probabilidades_e_mapa_validos():
     assert 0 <= p_cnn <= 1 and 0 <= p_tl <= 1
     assert mapa.shape == (128, 128)
     assert mapa.min() >= 0 and mapa.max() <= 1
+
+
+# ---------- API JSON do app mobile (Ir Além 2) ----------
+
+def test_api_lista_os_exemplos_com_url(cliente):
+    resposta = cliente.get('/api/exemplos')
+    assert resposta.status_code == 200
+    nomes = [e['nome'] for e in resposta.get_json()]
+    assert 'normal_1.png' in nomes
+    assert resposta.get_json()[0]['url'].startswith('http')
+
+
+def test_api_analisa_exemplo_e_devolve_json(cliente):
+    resposta = cliente.post('/api/analisar', data={'exemplo': 'pneumonia_2.png'})
+    assert resposta.status_code == 200
+    dados = resposta.get_json()
+    assert dados['conclusao']['titulo'] == 'Sinais compatíveis com pneumonia'
+    assert [m['classe'] for m in dados['modelos']] == ['Pneumonia', 'Pneumonia']
+    assert dados['mapa'].startswith('data:image/png;base64,')
+
+
+def test_api_analisa_arquivo_enviado(cliente):
+    dados = {'imagem': (png_em_memoria('normal_2.png'), 'foto.png')}
+    resposta = cliente.post('/api/analisar', data=dados, content_type='multipart/form-data')
+    assert resposta.status_code == 200
+    assert resposta.get_json()['conclusao']['tipo'] == 'ok'
+
+
+def test_api_recusa_arquivo_que_nao_e_imagem_com_json(cliente):
+    dados = {'imagem': (io.BytesIO(b'nada'), 'falso.png')}
+    resposta = cliente.post('/api/analisar', data=dados, content_type='multipart/form-data')
+    assert resposta.status_code == 400
+    assert 'Não consegui abrir' in resposta.get_json()['erro']
+
+
+def test_api_recusa_exemplo_fora_da_lista_com_json(cliente):
+    resposta = cliente.post('/api/analisar', data={'exemplo': '../app.py'})
+    assert resposta.status_code == 404
+    assert resposta.get_json()['erro'] == 'Exemplo não encontrado.'
+
+
+def test_api_libera_origem_do_app_mobile(cliente):
+    resposta = cliente.get('/api/exemplos')
+    assert resposta.headers['Access-Control-Allow-Origin'] == '*'
+
+
+def test_pagina_html_nao_libera_outra_origem(cliente):
+    assert 'Access-Control-Allow-Origin' not in cliente.get('/').headers

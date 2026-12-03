@@ -1,0 +1,149 @@
+{
+ "auc_atalho_brilho_contraste": 0.842,
+ "cortes_tercis_treino": {
+  "brilho": [
+   138.5,
+   154.9
+  ],
+  "contraste": [
+   34.9,
+   42.7
+  ]
+ },
+ "fairness_teste": [
+  {
+   "modelo": "CNN do zero",
+   "atributo": "brilho",
+   "paridade (dif.)": 0.2665,
+   "impacto (razão)": 0.6845,
+   "oportunidade (dif. TPR)": 0.0317,
+   "dif. FPR": 0.3667,
+   "equalized odds (dif.)": 0.3667
+  },
+  {
+   "modelo": "CNN do zero",
+   "atributo": "contraste",
+   "paridade (dif.)": 0.5892,
+   "impacto (razão)": 0.3855,
+   "oportunidade (dif. TPR)": 0.087,
+   "dif. FPR": 0.1361,
+   "equalized odds (dif.)": 0.1361
+  },
+  {
+   "modelo": "ResNet18 ajuste fino",
+   "atributo": "brilho",
+   "paridade (dif.)": 0.2213,
+   "impacto (razão)": 0.7308,
+   "oportunidade (dif. TPR)": 0.0236,
+   "dif. FPR": 0.2222,
+   "equalized odds (dif.)": 0.2222
+  },
+  {
+   "modelo": "ResNet18 ajuste fino",
+   "atributo": "contraste",
+   "paridade (dif.)": 0.5726,
+   "impacto (razão)": 0.406,
+   "oportunidade (dif. TPR)": 0.029,
+   "dif. FPR": 0.2208,
+   "equalized odds (dif.)": 0.2208
+  }
+ ],
+ "mitigacao": [
+  {
+   "modelo": "CNN do zero",
+   "atributo": "brilho",
+   "versão": "antes (limiar único)",
+   "limiares": "0.67",
+   "dif. TPR": 0.0317,
+   "dif. FPR": 0.3667,
+   "acurácia": 0.9199,
+   "recall": 0.9769,
+   "FN": 9,
+   "FP": 41
+  },
+  {
+   "modelo": "CNN do zero",
+   "atributo": "brilho",
+   "versão": "depois (limiar por faixa)",
+   "limiares": "0.43 / 0.62 / 0.82",
+   "dif. TPR": 0.0317,
+   "dif. FPR": 0.1889,
+   "acurácia": 0.9199,
+   "recall": 0.9795,
+   "FN": 8,
+   "FP": 42
+  },
+  {
+   "modelo": "CNN do zero",
+   "atributo": "contraste",
+   "versão": "antes (limiar único)",
+   "limiares": "0.67",
+   "dif. TPR": 0.087,
+   "dif. FPR": 0.1361,
+   "acurácia": 0.9199,
+   "recall": 0.9769,
+   "FN": 9,
+   "FP": 41
+  },
+  {
+   "modelo": "CNN do zero",
+   "atributo": "contraste",
+   "versão": "depois (limiar por faixa)",
+   "limiares": "0.96 / 0.83 / 0.30",
+   "dif. TPR": 0.0145,
+   "dif. FPR": 0.1114,
+   "acurácia": 0.9022,
+   "recall": 0.9641,
+   "FN": 14,
+   "FP": 47
+  },
+  {
+   "modelo": "ResNet18 ajuste fino",
+   "atributo": "brilho",
+   "versão": "antes (limiar único)",
+   "limiares": "0.74",
+   "dif. TPR": 0.0236,
+   "dif. FPR": 0.2222,
+   "acurácia": 0.9199,
+   "recall": 0.9846,
+   "FN": 6,
+   "FP": 44
+  },
+  {
+   "modelo": "ResNet18 ajuste fino",
+   "atributo": "brilho",
+   "versão": "depois (limiar por faixa)",
+   "limiares": "0.42 / 0.91 / 0.96",
+   "dif. TPR": 0.0167,
+   "dif. FPR": 0.1242,
+   "acurácia": 0.9311,
+   "recall": 0.9769,
+   "FN": 9,
+   "FP": 34
+  },
+  {
+   "modelo": "ResNet18 ajuste fino",
+   "atributo": "contraste",
+   "versão": "antes (limiar único)",
+   "limiares": "0.74",
+   "dif. TPR": 0.029,
+   "dif. FPR": 0.2208,
+   "acurácia": 0.9199,
+   "recall": 0.9846,
+   "FN": 6,
+   "FP": 44
+  },
+  {
+   "modelo": "ResNet18 ajuste fino",
+   "atributo": "contraste",
+   "versão": "depois (limiar por faixa)",
+   "limiares": "0.99 / 0.73 / 0.24",
+   "dif. TPR": 0.0235,
+   "dif. FPR": 0.1833,
+   "acurácia": 0.9071,
+   "recall": 0.9846,
+   "FN": 6,
+   "FP": 52
+  }
+ ]
+}

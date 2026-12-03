@@ -18,7 +18,7 @@
 cd app
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 python app.py              # abre em http://127.0.0.1:5000
-python -m pytest -v        # 9 testes
+python -m pytest -v        # 16 testes
 ```
 
 Na primeira vez o torchvision baixa os pesos da ResNet18 do ImageNet (45 MB).
@@ -98,8 +98,10 @@ Dois formatos, com a mesma lógica:
     - a probabilidade de cada modelo, com o limiar marcado na barra, e quanto ele acertou no teste;
     - o mapa de calor sobre a radiografia.
 
-O app recusa arquivo que não seja PNG/JPG, arquivo acima de 5 MB e nome de exemplo fora da lista. Os 9 testes
-automáticos cobrem extensão errada, arquivo que não é imagem, envio vazio, nome fora da lista e a análise dos exemplos.
+O app recusa arquivo que não seja PNG/JPG, arquivo acima de 5 MB e nome de exemplo fora da lista. Também tem uma API
+JSON (`/api/exemplos` e `/api/analisar`), usada pelo app mobile do [Ir Além 2](../ir_alem_2/). Os 16 testes
+automáticos cobrem extensão errada, arquivo que não é imagem, envio vazio, nome fora da lista, a análise dos exemplos
+e a API.
 
 | Tela inicial | Resultado |
 |---|---|

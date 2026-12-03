@@ -19,6 +19,8 @@ Protótipo: laudo simples + mapa de calor (notebook e Flask)
 |---|---|---|
 | Parte 1: pré-processamento | [parte1/](parte1/) | Notebook do pipeline e relatório das etapas |
 | Parte 2: classificação com CNN | [parte2/](parte2/) | Notebook com CNN do zero e transfer learning, prints das métricas, protótipo web em Flask |
+| Ir Além 1: ética e fairness | [ir_alem_1/](ir_alem_1/) | Vieses do dataset, métricas de fairness por grupo e mitigação (notebook + relatório) |
+| Ir Além 2: app mobile | [ir_alem_2/](ir_alem_2/) | App React Native (Expo) ligado ao backend Flask, com vídeo da interação |
 | Relatório em PDF | [Relatorio_CardioIA_Fase4_Marcello_RM567562.pdf](Relatorio_CardioIA_Fase4_Marcello_RM567562.pdf) | Os READMEs desta fase em PDF |
 
 ## Resultado principal (teste, 624 radiografias de outros pacientes)
@@ -48,6 +50,7 @@ Protótipo: laudo simples + mapa de calor (notebook e Flask)
 |---|---|
 | Notebooks | Abrir no Google Colab → `Executar tudo` (o dataset é baixado sozinho) |
 | Protótipo web | `cd parte2/app` → `pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu` → `python app.py` → http://127.0.0.1:5000 |
-| Testes do app | `cd parte2/app` → `python -m pytest -v` (9 testes) |
+| Testes do app | `cd parte2/app` → `python -m pytest -v` (16 testes) |
+| App mobile | ver [ir_alem_2/README.md](ir_alem_2/README.md) (`npm install` → `npx expo start`) |
 
 > Protótipo acadêmico com dados públicos. Não é um dispositivo médico e não substitui a avaliação de um profissional.
