@@ -1,0 +1,47 @@
+{
+  "classes": [
+    "Normal",
+    "Pneumonia"
+  ],
+  "media_treino": 0.5721876118067833,
+  "desvio_treino": 0.17341220849046196,
+  "limiares": {
+    "cnn_simples": 0.6745593547821045,
+    "resnet18_ajuste_fino": 0.7360557317733765
+  },
+  "metricas_teste": {
+    "cnn_simples": {
+      "acuracia": 0.9199,
+      "precisao": 0.9028,
+      "recall": 0.9769,
+      "f1": 0.9384,
+      "especificidade": 0.8248,
+      "auc": 0.9719,
+      "limiar": 0.6746,
+      "fn": 9,
+      "fp": 41
+    },
+    "resnet18_congelada": {
+      "acuracia": 0.8878,
+      "precisao": 0.8571,
+      "recall": 0.9846,
+      "f1": 0.9165,
+      "especificidade": 0.7265,
+      "auc": 0.9716,
+      "limiar": 0.6519,
+      "fn": 6,
+      "fp": 64
+    },
+    "resnet18_ajuste_fino": {
+      "acuracia": 0.9199,
+      "precisao": 0.8972,
+      "recall": 0.9846,
+      "f1": 0.9389,
+      "especificidade": 0.812,
+      "auc": 0.9784,
+      "limiar": 0.7361,
+      "fn": 6,
+      "fp": 44
+    }
+  }
+}

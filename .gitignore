@@ -14,3 +14,6 @@ venv/
 
 # Fase 3 - arquivos gerados ao rodar
 fase3/ir_alem_1/cardioia.db
+
+# Fase 4 - dataset baixado pelos notebooks
+fase4/**/dados/
