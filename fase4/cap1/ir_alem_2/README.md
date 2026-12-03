@@ -10,7 +10,7 @@ categoria dada por cada CNN: **Normal** ou **Pneumonia**.
 | [`mobile/App.js`](mobile/App.js) | O app: escolher da galeria ou um exemplo, enviar e mostrar o resultado |
 | [`mobile/`](mobile/) | Projeto Expo (`package.json`, `app.json`, ícones) |
 | [`../parte2/app/app.py`](../parte2/app/app.py) | Backend Flask com os modelos treinados, agora também com a API JSON (`/api/...`) |
-| [`demo_cardioia_mobile.mp4`](demo_cardioia_mobile.mp4) | Vídeo de 1 min 07 s com a interação no app |
+| [`demo_cardioia_mobile.mp4`](demo_cardioia_mobile.mp4) | Vídeo de 45 s com a interação no app |
 | [`prints/`](prints/) | Telas do app |
 | [`video/`](video/) | Scripts que gravaram o vídeo sozinhos (Chrome headless em tela de celular + ffmpeg) |
 
