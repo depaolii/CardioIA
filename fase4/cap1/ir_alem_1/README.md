@@ -1,6 +1,6 @@
 # Ir Além 1: ética e governança em visão computacional
 
-**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 657469)
+**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 567469)
 
 O notebook [`fairness.ipynb`](fairness.ipynb), já executado, analisa os vieses do dataset e dos dois modelos da Parte 2,
 sem treinar de novo. Os gráficos ficam em [`prints/`](prints/) e os números deste relatório em

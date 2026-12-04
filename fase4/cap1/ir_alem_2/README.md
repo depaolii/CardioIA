@@ -1,6 +1,6 @@
 # Ir Além 2: integração com aplicativo mobile
 
-**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 657469)
+**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 567469)
 
 App em React Native (Expo) que envia uma radiografia de tórax ao backend Flask da Parte 2 e mostra a categoria de cada
 CNN: Normal ou Pneumonia.

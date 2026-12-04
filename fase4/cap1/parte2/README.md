@@ -1,6 +1,6 @@
 # Parte 2: classificação de imagens médicas com CNN
 
-**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 657469)
+**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 567469)
 
 | Arquivo | O que é |
 |---|---|

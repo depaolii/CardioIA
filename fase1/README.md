@@ -9,7 +9,7 @@ O CardioIA propõe simular um ecossistema cardiomédico digital, unindo Machine 
 
 Nesta primeira fase — Batimentos de Dados — o foco não é construir modelos, e sim organizar e documentar a base de dados numéricos, textuais e visuais que vão sustentar as próximas etapas do projeto.
 
-**Autoria:** Victor Henrique de Almeida — RM: 657469
+**Autoria:** Victor Henrique de Almeida — RM: 567469
 
 > Esta fase foi feita pelo Victor ([repositório original](https://github.com/almeidavictorhenrique-glitch/CardioAI)) e serve de base para as fases seguintes. As imagens não foram copiadas por causa do tamanho; estão no link do Drive abaixo.
 

@@ -1,6 +1,6 @@
 # Parte 1: pré-processamento das imagens
 
-**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 657469)
+**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 567469)
 
 O notebook [`preprocessamento.ipynb`](preprocessamento.ipynb) tem o pipeline inteiro, já executado. Para rodar, abra no
 Google Colab e use `Executar tudo`: o dataset (75 MB) é baixado sozinho e não precisa de GPU.
