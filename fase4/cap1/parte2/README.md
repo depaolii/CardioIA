@@ -32,7 +32,7 @@ Nos três: perda com peso por classe, AdamW com decaimento de peso, taxa cortada
 de melhorar, parada antecipada e melhor época escolhida na validação. A taxa do ajuste fino é 10 vezes menor para não
 apagar o que a rede aprendeu no ImageNet.
 
-Cada modelo usa o maior limiar que ainda encontra 95% das pneumonias da validação, em vez de cortar em 50%. Em
+O limiar de cada modelo é o maior que ainda encontra 95% das pneumonias da validação (o padrão seria 50%). Em
 triagem, deixar um doente passar custa mais que um alarme falso. O teste não entra nessa escolha.
 
 Treinar a ResNet18 inteira na CPU levaria uns 3 minutos por época. Como as camadas até o `layer3` ficam congeladas, a
@@ -66,7 +66,7 @@ mapa de calor. A CNN do zero, com 60 mil parâmetros, chegou perto: mesma acurá
 passar 9 pneumonias contra 6.
 
 A curva de validação da CNN ainda oscila em algumas épocas, porque a validação é pequena (516 imagens). Por isso a
-parada antecipada guarda a melhor época, e não a última. O ajuste fino decora o treino rápido (perda 0,003 na 5ª
+parada antecipada guarda a época com menor perda na validação. O ajuste fino decora o treino rápido (perda 0,003 na 5ª
 época); a melhor época na validação foi a 2ª.
 
 ## Protótipo
