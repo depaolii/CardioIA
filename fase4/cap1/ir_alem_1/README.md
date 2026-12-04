@@ -1,6 +1,6 @@
 # Ir Além 1: ética e governança em visão computacional
 
-**Aluno:** Marcello De Paoli Sobrinho, RM 567562
+**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 657469)
 
 O notebook [`fairness.ipynb`](fairness.ipynb), já executado, analisa os vieses do dataset e dos dois modelos da Parte 2,
 sem treinar de novo. Os gráficos ficam em [`prints/`](prints/) e os números deste relatório em
@@ -20,11 +20,11 @@ sem treinar de novo. Os gráficos ficam em [`prints/`](prints/) e os números de
 
 ## Método
 
-Sem dados das pessoas, montei os grupos com duas medidas da própria imagem, que mudam com o aparelho, a exposição e o
+Sem dados das pessoas, montamos os grupos com duas medidas da própria imagem, que mudam com o aparelho, a exposição e o
 porte da criança: brilho (média dos pixels) e contraste (desvio dos pixels). Cada uma foi dividida em 3 faixas pelos
 tercis do treino. É um substituto, e mais fraco que uma análise por sexo ou idade.
 
-Comparei as faixas com quatro métricas, calculadas à mão: diferença de taxa de positivos (paridade demográfica), razão
+Comparamos as faixas com quatro métricas, calculadas à mão: diferença de taxa de positivos (paridade demográfica), razão
 entre a menor e a maior taxa (impacto desigual), diferença de TPR (igualdade de oportunidade) e a maior diferença entre
 TPR e FPR (*equalized odds*). Os intervalos de 95% vêm de 2.000 sorteios do teste (*bootstrap*). Em saúde a paridade
 demográfica não é meta, porque um grupo com mais doentes deve ter mais positivos; o que conta é achar a doença com a

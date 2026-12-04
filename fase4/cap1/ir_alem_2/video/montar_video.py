@@ -21,8 +21,8 @@ for i, item in enumerate(legendas):
     arquivo.write_bytes('\n'.join(textwrap.wrap(item['texto'], 40)).encode('utf-8'))
     filtros.append(f"drawtext=fontfile='{FONTE}':textfile='{arquivo.name}':fontcolor=white:fontsize=42:"
                    f"line_spacing=10:x=(w-tw)/2:y=120:enable='between(t,{item['inicio']:.2f},{item['fim']:.2f})'")
-filtros.append(f"drawtext=fontfile='{FONTE}':text='Marcello De Paoli Sobrinho · RM 567562':"
-               "fontcolor=0x9ca3af:fontsize=30:x=(w-tw)/2:y=1855")
+filtros.append(f"drawtext=fontfile='{FONTE}':text='Marcello De Paoli Sobrinho (RM 567562) · Victor Henrique de Almeida (RM 657469)':"
+               "fontcolor=0x9ca3af:fontsize=28:x=(w-tw)/2:y=1858")
 
 subprocess.run(['ffmpeg', '-nostdin', '-y', '-loglevel', 'error', '-threads', '2',
                 '-f', 'concat', '-i', 'quadros/lista.txt', '-vf', ','.join(filtros),

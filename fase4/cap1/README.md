@@ -1,6 +1,6 @@
 # Fase 4, Cap. 1: Visão Computacional na Clínica
 
-**Aluno:** Marcello De Paoli Sobrinho, RM 567562
+**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 657469)
 
 Protótipo de assistente que lê radiografias de tórax e indica sinais de pneumonia, para ajudar o médico a decidir que
 exame olhar primeiro.

@@ -1,17 +1,17 @@
 # Parte 1: pré-processamento das imagens
 
-**Aluno:** Marcello De Paoli Sobrinho, RM 567562
+**Alunos:** Marcello De Paoli Sobrinho (RM 567562) e Victor Henrique de Almeida (RM 657469)
 
 O notebook [`preprocessamento.ipynb`](preprocessamento.ipynb) tem o pipeline inteiro, já executado. Para rodar, abra no
 Google Colab e use `Executar tudo`: o dataset (75 MB) é baixado sozinho e não precisa de GPU.
 
 ## Dataset
 
-Usei o PneumoniaMNIST (MedMNIST v2, licença CC BY 4.0): 5.856 radiografias de tórax de crianças, rotuladas como Normal
+Usamos o PneumoniaMNIST (MedMNIST v2, licença CC BY 4.0): 5.856 radiografias de tórax de crianças, rotuladas como Normal
 ou Pneumonia, em 128 × 128 pixels e tons de cinza. A origem é o dataset de Kermany et al. (2018), com rótulos dados
 por médicos.
 
-O enunciado sugere o NIH Chest X-rays. Troquei porque o NIH tem 42 GB e não roda no Colab gratuito, e os 14 rótulos
+O enunciado sugere o NIH Chest X-rays. Trocamos porque o NIH tem 42 GB e não roda no Colab gratuito, e os 14 rótulos
 dele foram extraídos dos laudos por texto, com ruído. O PneumoniaMNIST já vem com teste separado por paciente. E o
 raio-X de tórax também mostra a silhueta do coração, então faz parte da rotina do cardiologista.
 
